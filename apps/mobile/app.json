@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Shega",
+    "slug": "shega-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./shega-logo.png",
+    "splash": {
+      "image": "./shega-logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "icon": "./shega-logo.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.shegamobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./shega-logo.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.anonymous.shegamobile"
+    },
+    "web": {
+      "favicon": "./shega-logo.png"
+    }
+  }
+}

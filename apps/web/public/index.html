@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shega | Find Homes in Ethiopia</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="sticky-search" id="stickySearch">
+      <div class="sticky-inner">
+        <button class="sticky-pill" data-mode="sale">For sale</button>
+        <button class="sticky-pill" data-mode="rent">For rent</button>
+        <input id="stickyQueryInput" type="text" placeholder="Search Addis Ababa, Bole, CMC..." />
+        <button id="stickySearchBtn" class="sticky-search-btn">Search</button>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark"></div>
+        <div class="brand-text-wrap">
+          <div class="brand-text">Shega</div>
+          <div class="brand-sub">powered by trust</div>
+        </div>
+      </div>
+
+      <nav class="menu" id="menuNav">
+        <button class="menu-item" data-mode="sale">Buy</button>
+        <button class="menu-item" data-mode="rent">Rent</button>
+        <button class="menu-item" data-mode="sell">Sell</button>
+        <button class="menu-item" data-mode="sale">Mortgage</button>
+        <button class="menu-item" data-mode="sale">Agents</button>
+      </nav>
+
+      <a class="auth-btn" href="http://localhost:6003">Join / Sign in</a>
+    </header>
+
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-inner">
+        <h1 id="heroTitle">Local homes<br/>at your fingertips</h1>
+
+        <div class="search-card">
+          <div class="mode-tabs" id="modeTabs">
+            <button class="tab active" data-mode="sale">Buy</button>
+            <button class="tab" data-mode="rent">Rent</button>
+            <button class="tab" data-mode="sell">Sell</button>
+            <button class="tab" data-mode="sale">Mortgage</button>
+          </div>
+
+          <div class="search-row">
+            <input id="queryInput" type="text" placeholder="City, area, mini city (Bole, CMC, Gerji...)" />
+            <select id="cityInput">
+              <option value="Addis Ababa">Addis Ababa</option>
+              <option value="Adama">Adama</option>
+              <option value="Bahir Dar">Bahir Dar</option>
+              <option value="Hawassa">Hawassa</option>
+              <option value="Dire Dawa">Dire Dawa</option>
+            </select>
+            <select id="typeInput">
+              <option value="">All Types</option>
+              <option value="house">Home</option>
+              <option value="villa">Villa</option>
+              <option value="apartment">Apartment</option>
+              <option value="condo">Condominium</option>
+              <option value="land">Land</option>
+            </select>
+            <button id="searchBtn" class="search-btn">🔎</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="content">
+      <div class="section-head">
+        <div>
+          <h2 id="sectionTitle">Popular in Addis Ababa</h2>
+          <p id="sectionSub">Most viewed and favorite listings recently.</p>
+        </div>
+        <div class="head-arrows">
+          <button class="arrow-btn" id="prevBtn" aria-label="prev">←</button>
+          <button class="arrow-btn" id="nextBtn" aria-label="next">→</button>
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+      <div id="results" class="cards-row"></div>
+
+      <div class="dots" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </main>
+
+    <div class="detail-modal" id="detailModal" aria-hidden="true">
+      <div class="detail-backdrop" id="detailBackdrop"></div>
+      <div class="detail-card">
+        <button class="detail-close" id="detailClose">✕</button>
+        <img id="detailImage" class="detail-image" alt="Property" />
+        <div class="detail-body">
+          <h3 id="detailPrice"></h3>
+          <p id="detailMeta"></p>
+          <p id="detailAddr"></p>
+          <div class="detail-actions">
+            <button class="detail-secondary">Contact agent</button>
+            <button class="detail-primary">Request showing</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

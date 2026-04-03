@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shega Admin Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Shega Admin Console</h1>
+      <p>Manage customers, listings, and media uploads from one console.</p>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Console Access</h2>
+        <div class="row">
+          <input id="apiBaseInput" placeholder="API base" />
+          <input id="apiKeyInput" placeholder="API key (for admin endpoints)" />
+          <button id="saveConfigBtn">Save</button>
+        </div>
+        <p id="configStatus" class="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>User Login (OTP)</h2>
+        <div class="row">
+          <input id="phoneInput" placeholder="+251911223344" />
+          <select id="roleInput">
+            <option value="buyer">buyer</option>
+            <option value="seller">seller</option>
+            <option value="agent">agent</option>
+            <option value="landlord">landlord</option>
+          </select>
+          <button id="requestOtpBtn">Request OTP</button>
+        </div>
+        <div class="row">
+          <input id="otpInput" placeholder="OTP code" />
+          <button id="verifyOtpBtn">Verify OTP</button>
+        </div>
+        <p id="authStatus" class="status">Not logged in</p>
+      </section>
+
+      <section class="card">
+        <h2>Customer Management</h2>
+        <div class="row">
+          <input id="custFirstName" placeholder="First name" />
+          <input id="custLastName" placeholder="Last name" />
+          <input id="custEmail" placeholder="Email" />
+        </div>
+        <div class="row">
+          <input id="custPhone" placeholder="Phone" />
+          <select id="custType">
+            <option value="buyer">buyer</option>
+            <option value="seller">seller</option>
+            <option value="agent">agent</option>
+            <option value="landlord">landlord</option>
+          </select>
+          <button id="createCustomerBtn">Add/Update Customer</button>
+        </div>
+        <div class="row">
+          <select id="customerTypeFilter">
+            <option value="">All customer types</option>
+            <option value="buyer">buyer</option>
+            <option value="seller">seller</option>
+            <option value="agent">agent</option>
+            <option value="landlord">landlord</option>
+          </select>
+          <button id="loadCustomersBtn">Load Customers</button>
+        </div>
+        <ul id="customerList" class="items"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Listing Management</h2>
+        <div class="row">
+          <input id="listingTitle" placeholder="Title" />
+          <select id="listingType">
+            <option value="sale">sale</option>
+            <option value="rent">rent</option>
+          </select>
+          <select id="propertyType">
+            <option value="house">house</option>
+            <option value="villa">villa</option>
+            <option value="apartment">apartment</option>
+            <option value="condo">condo</option>
+            <option value="land">land</option>
+            <option value="office">office</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="listingPrice" placeholder="Price" />
+          <input id="listingArea" placeholder="Area" />
+          <input id="listingBeds" placeholder="Beds" />
+          <input id="listingBaths" placeholder="Baths" />
+        </div>
+        <div class="row">
+          <input id="listingCity" placeholder="City" />
+          <input id="listingMiniCity" placeholder="Mini city / street" />
+        </div>
+        <div class="row">
+          <textarea id="listingDesc" placeholder="Description"></textarea>
+        </div>
+
+        <h3>Picture Upload</h3>
+        <div class="row">
+          <input id="imageFileInput" type="file" accept="image/*" multiple />
+          <button id="uploadImagesBtn">Upload Images</button>
+        </div>
+        <div class="row">
+          <input id="manualImageUrl" placeholder="Or paste image URL" />
+          <button id="addManualImageBtn">Add URL</button>
+        </div>
+        <ul id="imageList" class="items"></ul>
+
+        <div class="row">
+          <button id="createListingBtn">Create Listing</button>
+          <button id="loadListingsBtn">Load Listings</button>
+        </div>
+        <ul id="listingList" class="items"></ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
