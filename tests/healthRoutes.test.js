@@ -21,6 +21,16 @@ test('GET /health/live responds alive', async () => {
   assert.equal(response.body.status, 'alive');
 });
 
+test('GET /health exposes coarse readiness status without detailed production internals', async () => {
+  const app = createApp();
+  const response = await request(app).get('/health');
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.status, 'ok');
+  assert.ok(typeof response.body.readinessStatus === 'string');
+  assert.equal(response.body.productionReadiness, undefined);
+});
+
 test('GET /health/ready returns not_ready if shutting down', async () => {
   const app = createApp();
   app.locals.isShuttingDown = true;

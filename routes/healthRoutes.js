@@ -4,11 +4,12 @@ const router = express.Router();
 const { buildProductionReadiness } = require('../config/productionReadiness');
 
 router.get('/', (_req, res) => {
+  const readiness = buildProductionReadiness(process.env);
   res.json({
     status: 'ok',
     service: 'real-estate-platform',
     timestamp: new Date().toISOString(),
-    productionReadiness: buildProductionReadiness(process.env)
+    readinessStatus: readiness.status
   });
 });
 
