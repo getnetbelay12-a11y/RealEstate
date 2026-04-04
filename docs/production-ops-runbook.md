@@ -1,4 +1,4 @@
-# Shega Production Ops Runbook
+# RealEstate Production Ops Runbook
 
 ## Runtime Targets
 
@@ -12,7 +12,7 @@
 
 1. Build image:
 ```bash
-docker build -t shega-marketplace-api:latest .
+docker build -t real-estate-platform:latest .
 ```
 
 2. Prepare secrets file:
@@ -22,6 +22,14 @@ docker build -t shega-marketplace-api:latest .
 3. Start:
 ```bash
 docker compose -f deploy/docker-compose.prod.yml up -d --build
+```
+
+4. Validate release config before opening traffic:
+```bash
+npm run env:summary
+npm run validate:production
+npm run release:status
+TARGET_URL=https://api.example.com npm run smoke:production
 ```
 
 ## Monitoring and Alerting
@@ -67,6 +75,10 @@ Store archives in durable off-host/object storage.
 ```bash
 curl -s http://localhost:6001/health/ready
 ```
-2. Inspect logs for latest `requestId`.
-3. Roll back to last stable image if error budget is exceeded.
-4. If auth abuse: temporarily tighten OTP limits and block offending IPs at edge.
+2. Run the richer smoke script against the affected target:
+```bash
+TARGET_URL=https://api.example.com npm run smoke:production
+```
+3. Inspect logs for latest `requestId`.
+4. Roll back to last stable image if error budget is exceeded.
+5. If auth abuse: temporarily tighten OTP limits and block offending IPs at edge.

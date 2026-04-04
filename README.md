@@ -1,4 +1,11 @@
-# Shega Marketplace API
+# RealEstate Platform
+
+This repository is now the unified production codebase for the real-estate platform:
+- Express + MongoDB backend in the repo root
+- web starter in [apps/web/README.md](/C:/Projects/RealEstate/apps/web/README.md)
+- Expo mobile app in [apps/mobile/README.md](/C:/Projects/RealEstate/apps/mobile/README.md)
+
+The old standalone mobile client from `C:\Projects\RealEstateApp` has been merged into `C:\Projects\RealEstate\apps\mobile` so the project can be built, configured, and deployed from one repo.
 
 Express + MongoDB backend for a trusted real-estate marketplace that supports:
 - property sales
@@ -23,17 +30,49 @@ Express + MongoDB backend for a trusted real-estate marketplace that supports:
 npm install
 ```
 
-2. Configure environment
+2. Install mobile app dependencies
+```bash
+npm run mobile:install
+```
+
+3. Configure environment
 ```bash
 cp .env.example .env
 ```
 
-3. Start API
+4. Start API
 ```bash
 npm run dev
 ```
 
 Default API URL: `http://localhost:6001`
+
+5. Start mobile app
+```bash
+npm run mobile:dev
+```
+
+Default mobile API env:
+- `EXPO_PUBLIC_API_BASE_URL=http://localhost:6001`
+- `EXPO_PUBLIC_API_KEY=<one of API_KEYS>`
+
+## Production Readiness
+
+Use these before a deployment:
+
+```bash
+npm run env:summary
+npm run validate:production
+npm run release:status
+TARGET_URL=https://api.example.com npm run smoke:production
+```
+
+Production startup now fails fast when `NODE_ENV=production` and required live config is unsafe. Use `npm start` for the guarded path, or `npm run start:unsafe` only as a temporary break-glass option.
+
+Files:
+- production env template: [C:\Projects\RealEstate\.env.production.example](C:\Projects\RealEstate\.env.production.example)
+- readiness checklist: [C:\Projects\RealEstate\docs\production-readiness-checklist.md](C:\Projects\RealEstate/docs/production-readiness-checklist.md)
+- ops runbook: [C:\Projects\RealEstate\docs\production-ops-runbook.md](C:\Projects\RealEstate/docs/production-ops-runbook.md)
 
 ## Authentication
 
@@ -140,8 +179,8 @@ Role-aware access is available for:
 
 ## Frontend and Mobile Starters
 
-- Web starter: [apps/web/README.md](/Users/getnetbelay/Documents/RealEstate/apps/web/README.md)
-- Mobile starter: [apps/mobile/README.md](/Users/getnetbelay/Documents/RealEstate/apps/mobile/README.md)
+- Web starter: [apps/web/README.md](/C:/Projects/RealEstate/apps/web/README.md)
+- Mobile starter: [apps/mobile/README.md](/C:/Projects/RealEstate/apps/mobile/README.md)
 
 ## Production Hardening Included
 
@@ -157,12 +196,12 @@ Role-aware access is available for:
 
 ## CI and Ops
 
-- CI pipeline: [.github/workflows/ci.yml](/Users/getnetbelay/Documents/RealEstate/.github/workflows/ci.yml)
-- Production compose: [deploy/docker-compose.prod.yml](/Users/getnetbelay/Documents/RealEstate/deploy/docker-compose.prod.yml)
-- Docker image: [Dockerfile](/Users/getnetbelay/Documents/RealEstate/Dockerfile)
-- Backup script: [backup-mongodb.sh](/Users/getnetbelay/Documents/RealEstate/scripts/backup-mongodb.sh)
-- Ops runbook: [production-ops-runbook.md](/Users/getnetbelay/Documents/RealEstate/docs/production-ops-runbook.md)
-- Readiness checklist: [production-readiness-checklist.md](/Users/getnetbelay/Documents/RealEstate/docs/production-readiness-checklist.md)
+- CI pipeline: [.github/workflows/ci.yml](/C:/Projects/RealEstate/.github/workflows/ci.yml)
+- Production compose: [deploy/docker-compose.prod.yml](/C:/Projects/RealEstate/deploy/docker-compose.prod.yml)
+- Docker image: [Dockerfile](/C:/Projects/RealEstate/Dockerfile)
+- Backup script: [backup-mongodb.sh](/C:/Projects/RealEstate/scripts/backup-mongodb.sh)
+- Ops runbook: [production-ops-runbook.md](/C:/Projects/RealEstate/docs/production-ops-runbook.md)
+- Readiness checklist: [production-readiness-checklist.md](/C:/Projects/RealEstate/docs/production-readiness-checklist.md)
 
 ## Example Filters
 
