@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const transactionController = require('../controllers/transactionController');
-const { requireApiKey } = require('../middleware/auth');
+const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
-router.use(requireApiKey);
+router.use(requireApiKeyOrUserAuth);
+router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
 
 router.post('/', transactionController.createTransaction);
 router.get('/', transactionController.getAllTransactions);

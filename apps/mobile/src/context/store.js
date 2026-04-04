@@ -1,13 +1,63 @@
 import { create } from 'zustand';
-import { propertyApi, leadApi, inquiryApi, transactionApi, dashboardApi } from '../api/client';
+import { authApi, propertyApi, leadApi, inquiryApi, transactionApi, dashboardApi, setAccessToken } from '../api/client';
 
 export const useAuthStore = create((set) => ({
   user: null,
   token: null,
   isLoading: false,
+  otpPhone: null,
   setUser: (user) => set({ user }),
-  setToken: (token) => set({ token }),
-  logout: () => set({ user: null, token: null }),
+  setToken: (token) => {
+    setAccessToken(token);
+    set({ token });
+  },
+  requestOtp: async ({ phone, role = 'seller' }) => {
+    set({ isLoading: true });
+    try {
+      const response = await authApi.requestOtp({ phone, role, purpose: 'login' });
+      set({ isLoading: false, otpPhone: response.data.phone });
+      return response.data;
+    } catch (error) {
+      set({ isLoading: false });
+      throw error;
+    }
+  },
+  verifyOtp: async ({ phone, code, role = 'seller' }) => {
+    set({ isLoading: true });
+    try {
+      const response = await authApi.verifyOtp({ phone, code, role, purpose: 'login' });
+      setAccessToken(response.data.accessToken);
+      set({
+        isLoading: false,
+        token: response.data.accessToken,
+        user: response.data.user,
+        otpPhone: response.data.user?.phone || phone,
+      });
+      return response.data;
+    } catch (error) {
+      set({ isLoading: false });
+      throw error;
+    }
+  },
+  hydrateSession: async () => {
+    const token = useAuthStore.getState().token;
+    if (!token) return null;
+
+    setAccessToken(token);
+    try {
+      const response = await authApi.me();
+      set({ user: response.data });
+      return response.data;
+    } catch (error) {
+      setAccessToken(null);
+      set({ user: null, token: null });
+      return null;
+    }
+  },
+  logout: () => {
+    setAccessToken(null);
+    set({ user: null, token: null, otpPhone: null });
+  },
 }));
 
 export const usePropertyStore = create((set, get) => ({

@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const dashboardController = require('../controllers/dashboardController');
-const { requireApiKey } = require('../middleware/auth');
+const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
-router.use(requireApiKey);
+router.use(requireApiKeyOrUserAuth);
+router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
 
 router.get('/stats', dashboardController.getDashboardStats);
 router.get('/agent/:agentId', dashboardController.getAgentStats);

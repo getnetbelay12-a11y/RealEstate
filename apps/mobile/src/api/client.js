@@ -5,7 +5,7 @@ const BASE_URL =
   process.env.EXPO_PUBLIC_API_BASE ||
   'http://10.0.2.2:6001';
 
-const API_KEY = process.env.EXPO_PUBLIC_API_KEY || '';
+let accessToken = null;
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -16,8 +16,8 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  if (API_KEY) {
-    config.headers['x-api-key'] = API_KEY;
+  if (accessToken) {
+    config.headers.Authorization = `Bearer ${accessToken}`;
   }
   return config;
 });
@@ -30,6 +30,16 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+export function setAccessToken(token) {
+  accessToken = token || null;
+}
+
+export const authApi = {
+  requestOtp: (data) => api.post('/api/auth/request-otp', data),
+  verifyOtp: (data) => api.post('/api/auth/verify-otp', data),
+  me: () => api.get('/api/auth/me'),
+};
 
 export const propertyApi = {
   getAll: (params) => api.get('/api/properties', { params }),
@@ -71,5 +81,5 @@ export const dashboardApi = {
   getPerformance: (params) => api.get('/api/dashboard/performance', { params })
 };
 
-export { BASE_URL, API_KEY };
+export { BASE_URL };
 export default api;

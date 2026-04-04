@@ -16,7 +16,6 @@ Set these before running on a simulator or device:
 
 ```bash
 EXPO_PUBLIC_API_BASE_URL=http://10.0.2.2:6001
-EXPO_PUBLIC_API_KEY=replace-with-mobile-service-key
 ```
 
 Examples:
@@ -37,5 +36,5 @@ Examples:
 
 ## Notes
 
-- Some internal workflows use API-key protected endpoints, so `EXPO_PUBLIC_API_KEY` is recommended for local and staging mobile testing.
+- Staff workflows now use OTP login plus bearer-token auth instead of a bundled public API key.
 - For production, point `EXPO_PUBLIC_API_BASE_URL` at the deployed API origin.

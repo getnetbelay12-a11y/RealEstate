@@ -5,6 +5,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text, StyleSheet } from 'react-native';
 
 import DashboardScreen from '../screens/DashboardScreen';
+import AuthScreen from '../screens/AuthScreen';
 import PropertyListScreen from '../screens/PropertyListScreen';
 import PropertyDetailScreen from '../screens/PropertyDetailScreen';
 import PropertyFormScreen from '../screens/PropertyFormScreen';
@@ -12,6 +13,7 @@ import LeadsScreen from '../screens/LeadsScreen';
 import LeadFormScreen from '../screens/LeadFormScreen';
 import InquiryListScreen from '../screens/InquiryListScreen';
 import TransactionsScreen, { CommissionsScreen } from '../screens/TransactionsScreen';
+import { useAuthStore } from '../context/store';
 import { colors } from '../utils/theme';
 
 const RootStack = createNativeStackNavigator();
@@ -81,13 +83,21 @@ const MainTabs = () => (
   </Tab.Navigator>
 );
 
-export const AppNavigator = () => (
-  <NavigationContainer>
-    <RootStack.Navigator screenOptions={{ headerShown: false }}>
-      <RootStack.Screen name="MainTabs" component={MainTabs} />
-    </RootStack.Navigator>
-  </NavigationContainer>
-);
+export const AppNavigator = () => {
+  const token = useAuthStore((state) => state.token);
+
+  return (
+    <NavigationContainer>
+      <RootStack.Navigator screenOptions={{ headerShown: false }}>
+        {token ? (
+          <RootStack.Screen name="MainTabs" component={MainTabs} />
+        ) : (
+          <RootStack.Screen name="Auth" component={AuthScreen} />
+        )}
+      </RootStack.Navigator>
+    </NavigationContainer>
+  );
+};
 
 const styles = StyleSheet.create({
   tabBar: {

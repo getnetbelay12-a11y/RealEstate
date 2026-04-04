@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useDashboardStore, useLeadStore, useInquiryStore, useTransactionStore } from '../context/store';
+import { useAuthStore, useDashboardStore, useLeadStore, useInquiryStore, useTransactionStore } from '../context/store';
 import { colors, spacing, fontSize, borderRadius } from '../utils/theme';
 
 const StatCard = ({ title, value, subtitle, accent }) => (
@@ -23,6 +23,8 @@ const ActionCard = ({ title, body, onPress }) => (
 
 export const DashboardScreen = () => {
   const navigation = useNavigation();
+  const user = useAuthStore((state) => state.user);
+  const logout = useAuthStore((state) => state.logout);
   const { stats, isLoading, fetchDashboardStats } = useDashboardStore();
   const { leads, fetchLeads } = useLeadStore();
   const { inquiries, fetchInquiries } = useInquiryStore();
@@ -49,8 +51,11 @@ export const DashboardScreen = () => {
         <Text style={styles.headerEyebrow}>RealEstate mobile</Text>
         <Text style={styles.headerTitle}>Broker control center</Text>
         <Text style={styles.headerSubtitle}>
-          Track listings, follow up with leads, and move deals forward from one app.
+          Signed in as {user?.phone || 'staff user'}.
         </Text>
+        <TouchableOpacity style={styles.logoutButton} onPress={logout}>
+          <Text style={styles.logoutText}>Sign out</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={styles.statsGrid}>
@@ -146,6 +151,20 @@ const styles = StyleSheet.create({
   },
   headerTitle: { fontSize: fontSize.header, fontWeight: 'bold', color: colors.textLight },
   headerSubtitle: { fontSize: fontSize.md, color: colors.textLight, opacity: 0.9, marginTop: spacing.xs },
+  logoutButton: {
+    alignSelf: 'flex-start',
+    marginTop: spacing.md,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.35)',
+    borderRadius: borderRadius.round,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  logoutText: {
+    color: colors.textLight,
+    fontWeight: '600',
+    fontSize: fontSize.sm,
+  },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', padding: spacing.md, gap: spacing.md },
   statCard: {
     width: '47%',
