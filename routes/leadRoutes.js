@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const leadController = require('../controllers/leadController');
-const { requireApiKey } = require('../middleware/auth');
+const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
-router.use(requireApiKey);
+router.use(requireApiKeyOrUserAuth);
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.post('/', leadController.createLead);
 router.get('/', leadController.getAllLeads);

@@ -54,6 +54,22 @@ exports.getAgentStats = async (req, res) => {
   try {
     const { agentId } = req.params;
 
+    if (req.authType === 'user') {
+      const userRoles = req.user?.roles || [];
+      const isAdmin = userRoles.includes('admin');
+      const isAgent = userRoles.includes('agent');
+
+      if (!isAdmin) {
+        if (!isAgent) {
+          return res.status(403).json({ error: 'Forbidden' });
+        }
+
+        if (String(req.user.userId) !== String(agentId)) {
+          return res.status(403).json({ error: 'Agents can only view their own stats' });
+        }
+      }
+    }
+
     const [
       activeListings,
       leads,

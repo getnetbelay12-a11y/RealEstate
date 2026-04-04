@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const inquiryController = require('../controllers/inquiryController');
-const { requireApiKey } = require('../middleware/auth');
+const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
-router.use(requireApiKey);
+router.use(requireApiKeyOrUserAuth);
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.post('/', inquiryController.createInquiry);
 router.get('/', inquiryController.getAllInquiries);

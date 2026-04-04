@@ -1,12 +1,15 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
+const { buildProductionReadiness } = require('../config/productionReadiness');
 
 router.get('/', (_req, res) => {
+  const readiness = buildProductionReadiness(process.env);
   res.json({
     status: 'ok',
-    service: 'shega-marketplace-api',
-    timestamp: new Date().toISOString()
+    service: 'real-estate-platform',
+    timestamp: new Date().toISOString(),
+    readinessStatus: readiness.status
   });
 });
 

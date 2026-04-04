@@ -1,4 +1,4 @@
-# Shega Production-Readiness Checklist
+# RealEstate Production-Readiness Checklist
 
 ## 1) Mobile app/frontend (user-facing product)
 
@@ -37,5 +37,9 @@
 - [x] Production compose file
 - [x] Backup script (`scripts/backup-mongodb.sh`)
 - [x] Ops runbook (`docs/production-ops-runbook.md`)
+- [x] Production env template (`.env.production.example`)
+- [x] Release validation script (`npm run validate:production`)
+- [x] Release status script (`npm run release:status`)
+- [x] Remote smoke script (`TARGET_URL=... npm run smoke:production`)
 - [ ] Cloud monitoring dashboards + alert policies in provider account
 - [ ] Secrets manager and automated rotation
