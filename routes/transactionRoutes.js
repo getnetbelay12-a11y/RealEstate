@@ -4,7 +4,7 @@ const transactionController = require('../controllers/transactionController');
 const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
 router.use(requireApiKeyOrUserAuth);
-router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.post('/', transactionController.createTransaction);
 router.get('/', transactionController.getAllTransactions);

@@ -4,7 +4,7 @@ const leadController = require('../controllers/leadController');
 const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
 router.use(requireApiKeyOrUserAuth);
-router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.post('/', leadController.createLead);
 router.get('/', leadController.getAllLeads);

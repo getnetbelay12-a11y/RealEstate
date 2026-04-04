@@ -4,9 +4,7 @@ import { useAuthStore } from '../context/store';
 import { colors, spacing, fontSize, borderRadius } from '../utils/theme';
 
 const ROLE_OPTIONS = [
-  { label: 'Seller', value: 'seller' },
   { label: 'Agent', value: 'agent' },
-  { label: 'Landlord', value: 'landlord' },
   { label: 'Admin', value: 'admin' },
 ];
 
@@ -21,7 +19,7 @@ export default function AuthScreen() {
 
   const onRequestOtp = async () => {
     if (!phone.trim()) {
-      Alert.alert('Phone required', 'Enter the phone number you use for this account.');
+      Alert.alert('Phone required', 'Enter the phone number you use for your agent or admin account.');
       return;
     }
 
@@ -57,7 +55,7 @@ export default function AuthScreen() {
         <Text style={styles.eyebrow}>RealEstate mobile</Text>
         <Text style={styles.title}>Secure broker access</Text>
         <Text style={styles.subtitle}>
-          Sign in with OTP so the mobile app can use bearer-token auth instead of a bundled API key.
+          Sign in with OTP so the mobile app can use bearer-token auth for agent and admin workflows without bundling a server API key.
         </Text>
       </View>
 

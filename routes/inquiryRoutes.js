@@ -4,7 +4,7 @@ const inquiryController = require('../controllers/inquiryController');
 const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
 router.use(requireApiKeyOrUserAuth);
-router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.post('/', inquiryController.createInquiry);
 router.get('/', inquiryController.getAllInquiries);

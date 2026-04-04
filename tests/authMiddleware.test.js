@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const jwt = require('jsonwebtoken');
 
-const { getUserFromToken } = require('../middleware/auth');
+const { getUserFromToken, allowApiKeyOrRoles } = require('../middleware/auth');
 
 test('getUserFromToken decodes JWT payload into user object', () => {
   const previous = process.env.JWT_SECRET;
@@ -26,4 +26,62 @@ test('getUserFromToken decodes JWT payload into user object', () => {
   assert.equal(user.primaryRole, 'seller');
 
   process.env.JWT_SECRET = previous;
+});
+
+test('allowApiKeyOrRoles blocks seller when only agent and admin are allowed', () => {
+  const middleware = allowApiKeyOrRoles(['agent', 'admin']);
+  const req = {
+    authType: 'user',
+    user: {
+      roles: ['seller'],
+    },
+  };
+
+  let statusCode = null;
+  let responseBody = null;
+  const res = {
+    status(code) {
+      statusCode = code;
+      return this;
+    },
+    json(body) {
+      responseBody = body;
+      return this;
+    },
+  };
+
+  let nextCalled = false;
+  middleware(req, res, () => {
+    nextCalled = true;
+  });
+
+  assert.equal(nextCalled, false);
+  assert.equal(statusCode, 403);
+  assert.deepEqual(responseBody, { message: 'Forbidden' });
+});
+
+test('allowApiKeyOrRoles allows agent when agent role is permitted', () => {
+  const middleware = allowApiKeyOrRoles(['agent', 'admin']);
+  const req = {
+    authType: 'user',
+    user: {
+      roles: ['agent'],
+    },
+  };
+
+  const res = {
+    status() {
+      throw new Error('status should not be called');
+    },
+    json() {
+      throw new Error('json should not be called');
+    },
+  };
+
+  let nextCalled = false;
+  middleware(req, res, () => {
+    nextCalled = true;
+  });
+
+  assert.equal(nextCalled, true);
 });

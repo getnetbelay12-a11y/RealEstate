@@ -4,7 +4,7 @@ const dashboardController = require('../controllers/dashboardController');
 const { requireApiKeyOrUserAuth, allowApiKeyOrRoles } = require('../middleware/auth');
 
 router.use(requireApiKeyOrUserAuth);
-router.use(allowApiKeyOrRoles(['seller', 'landlord', 'agent', 'admin']));
+router.use(allowApiKeyOrRoles(['agent', 'admin']));
 
 router.get('/stats', dashboardController.getDashboardStats);
 router.get('/agent/:agentId', dashboardController.getAgentStats);

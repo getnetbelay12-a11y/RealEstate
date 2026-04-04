@@ -1,6 +1,6 @@
 # RealEstate Mobile App
 
-Unified mobile client for the real-estate platform. This app now lives inside the main `RealEstate` repo and replaces the older mobile starter shell.
+Unified mobile client for the internal broker/admin side of the real-estate platform. This app now lives inside the main `RealEstate` repo and replaces the older mobile starter shell.
 
 ## Run
 
@@ -36,5 +36,5 @@ Examples:
 
 ## Notes
 
-- Staff workflows now use OTP login plus bearer-token auth instead of a bundled public API key.
+- Internal agent and admin workflows now use OTP login plus bearer-token auth instead of a bundled public API key.
 - For production, point `EXPO_PUBLIC_API_BASE_URL` at the deployed API origin.
